@@ -1,0 +1,29 @@
+//Recursive Stack Push-at-Bottom (Stack Manipulation)
+#include <iostream>
+#include <stack>
+
+void pushAtBottom(std::stack<int>& s, int element) {
+    if (s.empty()) {
+        s.push(element);
+        return;
+    }
+    int topElement = s.top();
+    s.pop();
+    pushAtBottom(s, element);
+    s.push(topElement);
+}
+
+int main() {
+    std::stack<int> s;
+    s.push(1); s.push(2); s.push(3);
+
+    pushAtBottom(s, 0);
+
+    std::cout << "Stack Elements (Top to Bottom): ";
+    while (!s.empty()) {
+        std::cout << s.top() << " ";
+        s.pop();
+    }
+    std::cout << std::endl;
+    return 0;
+}
